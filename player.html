@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HHC Alive FM Player</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: transparent;
+    }
+    #playerContainer {
+      max-width: 320px;
+      background: #fff;
+      border: 2px solid #FFA500;
+      border-radius: 30px;
+      padding: 15px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      user-select: none;
+    }
+    #btnToggle {
+      padding: 10px 0;
+      background-color: #008000;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 24px;
+      width: 100%;
+      user-select: none;
+    }
+    #btnToggle:hover {
+      background-color: #005500;
+    }
+    #volumeContainer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #volumeIcon {
+      width: 24px;
+      height: 24px;
+      fill: #008000;
+    }
+    #volumeControl {
+      flex-grow: 1;
+      cursor: pointer;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right, #FFA500, #00CED1);
+      outline: none;
+    }
+    #volumeControl::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #008000;
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(0,128,0,0.7);
+      transition: background-color 0.3s ease;
+    }
+    #volumeControl::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #008000;
+      cursor: pointer;
+      box-shadow: 0 0 4px rgba(0,128,0,0.7);
+      transition: background-color 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+  <div id="playerContainer">
+    <audio id="radioPlayer" preload="none"></audio>
+    <button id="btnToggle" aria-label="Play/Pause" title="Play/Pause">►</button>
+    <div id="volumeContainer">
+      <svg id="volumeIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M3 9v6h4l5 5V4L7 9H3z"/>
+      </svg>
+      <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="1" title="Volume Control" />
+    </div>
+  </div>
+
+  <script>
+    const btnToggle = document.getElementById('btnToggle');
+    const audio = document.getElementById('radioPlayer');
+    const volumeControl = document.getElementById('volumeControl');
+    const streamUrl = "https://stream-173.zeno.fm/yf4bpihhmqbvv";
+    let isPlaying = false;
+
+    btnToggle.addEventListener('click', () => {
+      if (!isPlaying) {
+        audio.src = streamUrl;
+        audio.load();
+        audio.play();
+        btnToggle.textContent = "❚❚";
+        isPlaying = true;
+      } else {
+        audio.pause();
+        audio.src = "";
+        btnToggle.textContent = "►";
+        isPlaying = false;
+      }
+    });
+
+    volumeControl.addEventListener('input', () => {
+      audio.volume = volumeControl.value;
+    });
+
+    audio.volume = volumeControl.value;
+  </script>
+</body>
+</html>
